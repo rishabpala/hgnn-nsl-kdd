@@ -9,23 +9,12 @@ structure-free MLP and a graph-convolutional baseline.
 ## Why the construction is the experiment
 
 A hypergraph lets a single edge join any number of records, which is a natural
-fit for network traffic: a flood of connections sharing a service, a cluster of
+fit for network traffic. A flood of connections sharing a service, a cluster of
 flows with similar byte profiles, or a neighbourhood in feature space are all
 groups that an ordinary pairwise graph can only approximate. But nothing about
 the data dictates *which* groups become hyperedges. That decision is the modeling
 choice this project isolates and measures, so it is exposed as a first-class
 argument (`--strategy`) rather than buried in preprocessing.
-
-## What was wrong before, and what changed
-
-The original notebook reported 85.7% training accuracy and 20.7% on test. The
-gap was not overfitting. Labels were encoded with `pd.factorize` applied
-independently to the train and test frames; because factorize assigns integers
-in order of first appearance, the same code denoted different attacks in each
-split, and the model was scored against a labelling it had never seen. Encoding
-the labels once, through a shared mapping into five categories, raises test
-accuracy to about 77% with no change to the model. The remaining sections
-explain why 77%, and not higher, is the honest number on this benchmark.
 
 ## Layout
 
@@ -81,7 +70,7 @@ turns that file into the Markdown table below.
 | `knn` | one edge per record holding its *k* nearest neighbours (Feng et al., 2019) |
 | `combined` | the union of all of the above |
 
-Every strategy learns whatever it needs (quantile boundaries, centroids) from the
+Every strategy learns whatever it needs eg. quantile boundaries, centroids from the
 training records only and applies it unchanged to validation and test, so the
 construction never sees test statistics.
 
