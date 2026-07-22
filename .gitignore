@@ -1,0 +1,12 @@
+# data
+data/*.txt
+
+# python
+__pycache__/
+*.pyc
+.venv/
+
+# results & artifacts
+results/
+*.pt
+.ipynb_checkpoints/
